@@ -52,6 +52,3 @@ PRs are welcome — open an issue or submit a pull request for fixes or improvem
 - Email: talhafaroooq327@gmail.com
 - GitHub: https://github.com/TalhaFarooq327
 
----
-
-Built with Lovable — every change made in the Lovable editor syncs to this repository.
