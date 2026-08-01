@@ -53,7 +53,9 @@ coverage/
 *.tgz
 
 # Lovable
-.loveable
+.lovable/
+.loveable/
+loveable
 
 # Local/prettier & agent files
 .prettierignore
