@@ -54,3 +54,9 @@ coverage/
 
 # Lovable
 .loveable
+
+# Local/prettier & agent files
+.prettierignore
+.prettierrc
+AGENTS.md
+agents.md
