@@ -3,6 +3,7 @@ import { FaLinkedin } from "react-icons/fa";
 import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
+import emailjs from "@emailjs/browser";
 import { CONTACTS } from "../data";
 import { Reveal, SectionHeading } from "../components/Section";
 
@@ -41,19 +42,37 @@ const CARDS = [
 
 export function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [loading, setLoading] = useState(false);
+  const [sent, setSent]       = useState(false);
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     const parsed = schema.safeParse(form);
     if (!parsed.success) {
       toast.error(parsed.error.issues[0].message);
       return;
     }
-    const { name, email, message } = parsed.data;
-    window.location.href = `mailto:${CONTACTS.email}?subject=${encodeURIComponent(
-      `Portfolio message from ${name}`,
-    )}&body=${encodeURIComponent(`${message}\n\n— ${name} (${email})`)}`;
-    toast.success("Opening your email client…");
+
+    setLoading(true);
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          name:    form.name,
+          email:   form.email,
+          message: form.message,
+        },
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      );
+      toast.success("Message sent! I'll get back to you soon 🚀");
+      setForm({ name: "", email: "", message: "" });
+      setSent(true);
+    } catch (error) {
+      toast.error("Failed to send message. Please try again later.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const field =
@@ -95,44 +114,75 @@ export function Contact() {
           </div>
 
           <Reveal delay={0.1}>
-            <form onSubmit={submit} className="glass space-y-4 rounded-[2rem] p-7">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <input
-                  className={field}
-                  placeholder="Your name"
-                  aria-label="Your name"
-                  maxLength={100}
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                />
-                <input
-                  className={field}
-                  placeholder="Email address"
-                  aria-label="Email address"
-                  type="email"
-                  maxLength={255}
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                />
+            {sent ? (
+              /* ── Success State ─────────────────────────────────────── */
+              <div className="glass flex flex-col items-center justify-center gap-5 rounded-[2rem] p-10 text-center min-h-[22rem]">
+                <span
+                  className="flex h-16 w-16 items-center justify-center rounded-full text-2xl font-bold text-white"
+                  style={{
+                    background: "linear-gradient(135deg, var(--glow-blue), var(--glow-purple))",
+                  }}
+                >
+                  ✓
+                </span>
+                <div>
+                  <p className="text-lg font-semibold">Message sent!</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Thanks for reaching out — I'll get back to you soon.
+                  </p>
+                </div>
+                <button
+                  onClick={() => setSent(false)}
+                  className="mt-2 rounded-full border border-glass-border px-6 py-2 text-sm transition-colors hover:bg-secondary/40"
+                >
+                  Send another message
+                </button>
               </div>
-              <textarea
-                className={`${field} min-h-40 resize-none`}
-                placeholder="Tell me about your project…"
-                aria-label="Message"
-                maxLength={1000}
-                value={form.message}
-                onChange={(e) => setForm({ ...form, message: e.target.value })}
-              />
-              <button
-                type="submit"
-                className="w-full rounded-full py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
-                style={{
-                  background: "linear-gradient(120deg, var(--glow-blue), var(--glow-purple))",
-                }}
-              >
-                Send Message
-              </button>
-            </form>
+            ) : (
+              /* ── Contact Form ──────────────────────────────────────── */
+              <form onSubmit={submit} className="glass space-y-4 rounded-[2rem] p-7">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <input
+                    className={field}
+                    placeholder="Your name"
+                    aria-label="Your name"
+                    maxLength={100}
+                    disabled={loading}
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  />
+                  <input
+                    className={field}
+                    placeholder="Email address"
+                    aria-label="Email address"
+                    type="email"
+                    maxLength={255}
+                    disabled={loading}
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  />
+                </div>
+                <textarea
+                  className={`${field} min-h-40 resize-none`}
+                  placeholder="Tell me about your project…"
+                  aria-label="Message"
+                  maxLength={1000}
+                  disabled={loading}
+                  value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                />
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full rounded-full py-3 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed"
+                  style={{
+                    background: "linear-gradient(120deg, var(--glow-blue), var(--glow-purple))",
+                  }}
+                >
+                  {loading ? "Sending…" : "Send Message"}
+                </button>
+              </form>
+            )}
           </Reveal>
         </div>
       </div>
