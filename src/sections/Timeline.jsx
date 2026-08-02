@@ -12,7 +12,7 @@ export function Timeline() {
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
 
   return (
-    <section id="experience" className="relative px-6 py-28">
+    <section id="experience" className="relative px-6 py-20">
       <div className="mx-auto max-w-4xl">
         <SectionHeading eyebrow="Experience" title="The road so far." />
         <div ref={ref} className="relative pl-10">

@@ -12,7 +12,7 @@ export const STACK_GROUPS = [
   { title: "Backend", items: ["FastAPI", "Python", "MySQL", "Supabase", "PostgreSQL"] },
   {
     title: "Tech & Tools",
-    items: ["Git", "GitHub", "Vercel", "Netlify", "Hugging Face", "Selenium", "Docker", "Postman"],
+    items: ["Git", "GitHub", "Vercel", "Netlify", "Hugging Face", "Selenium", "Docker"],
   },
   {
     title: "Programming Languages",
@@ -23,13 +23,13 @@ export const STACK_GROUPS = [
 export const TIMELINE = [
   {
     period: "2022 — 2026",
-    title: "Software Engineering Student",
+    title: "Software Engineer",
     org: "University of Management and Technology, Lahore",
-    body: "Building strong foundations in algorithms, software design and modern web engineering while shipping side projects.",
+    body: "Build strong foundations in algorithms, software design and modern web engineering while shipping side projects.",
   },
   {
-    period: "2023 — Present",
-    title: "React Development Journey",
+    period: "2025 — Present",
+    title: "React Developer",
     org: "Self-directed practice",
     body: "Component architecture, state management, animation and performance tuning across real, deployed interfaces.",
   },
@@ -39,6 +39,12 @@ export const TIMELINE = [
     org: "Psoriasis AI",
     body: "Deep learning model training with TensorFlow and Keras, served through a FastAPI backend and a React frontend.",
   },
+  {
+    period: "2026 — Present",
+    title: "Freelance Web Project",
+    org: "Solarium Shutters and Blinds",
+    body: "Designing and developing a modern e-commerce platform for a client.",
+  }
 ];
 
 export const CONTACTS = {

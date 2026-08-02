@@ -53,7 +53,7 @@ const TECH_DETAILS = {
 
 export function TechStack() {
   return (
-    <section id="stack" className="relative px-6 py-28">
+    <section id="stack" className="relative px-6 py-20">
       <div className="mx-auto max-w-6xl">
         <SectionHeading eyebrow="Tech Stack" title="Tools I reach for." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

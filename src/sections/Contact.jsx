@@ -1,4 +1,5 @@
-import { Github, Linkedin, Mail } from "lucide-react";
+import { SiGmail, SiGithub } from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa";
 import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -12,13 +13,29 @@ const schema = z.object({
 });
 
 const CARDS = [
-  { icon: Mail, label: "Email", value: CONTACTS.email, href: `mailto:${CONTACTS.email}` },
-  { icon: Github, label: "GitHub", value: "github.com/TalhaFarooq327", href: CONTACTS.github },
   {
-    icon: Linkedin,
+    icon: SiGmail,
+    label: "Email",
+    value: CONTACTS.email,
+    href: `mailto:${CONTACTS.email}`,
+    color: "#EA4335",
+    bgGlow: "rgba(234, 67, 53, 0.12)",
+  },
+  {
+    icon: SiGithub,
+    label: "GitHub",
+    value: "github.com/TalhaFarooq327",
+    href: CONTACTS.github,
+    color: "#a855f7",
+    bgGlow: "rgba(168, 85, 247, 0.12)",
+  },
+  {
+    icon: FaLinkedin,
     label: "LinkedIn",
     value: "linkedin.com/in/talha-farooq327",
     href: CONTACTS.linkedin,
+    color: "#0A66C2",
+    bgGlow: "rgba(10, 102, 194, 0.12)",
   },
 ];
 
@@ -43,7 +60,7 @@ export function Contact() {
     "w-full rounded-2xl border border-glass-border bg-secondary/30 px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-glow-blue";
 
   return (
-    <section id="contact" className="relative px-6 py-28">
+    <section id="contact" className="relative px-6 py-20">
       <div className="mx-auto max-w-6xl">
         <SectionHeading eyebrow="Contact" title="Let's build something." />
         <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
@@ -56,8 +73,15 @@ export function Contact() {
                   rel="noreferrer"
                   className="glass group flex items-center gap-4 rounded-3xl p-5 transition-transform duration-300 hover:-translate-y-1"
                 >
-                  <span className="glass flex h-11 w-11 items-center justify-center rounded-2xl text-glow-blue transition-colors group-hover:text-glow-purple">
-                    <c.icon size={18} />
+                  <span
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110"
+                    style={{
+                      color: c.color,
+                      backgroundColor: c.bgGlow,
+                      border: `1px solid ${c.color}33`,
+                    }}
+                  >
+                    <c.icon size={19} />
                   </span>
                   <span className="min-w-0">
                     <span className="block text-xs tracking-widest text-muted-foreground uppercase">

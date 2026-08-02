@@ -1,4 +1,6 @@
-import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUp } from "lucide-react";
+import { SiGithub, SiGmail } from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa";
 import { CONTACTS } from "../data";
 
 export function Footer() {
@@ -23,25 +25,28 @@ export function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="glass rounded-full p-2.5 transition-transform hover:-translate-y-0.5"
+              className="glass flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 hover:-translate-y-1 hover:scale-110"
+              style={{ color: "#a855f7", backgroundColor: "rgba(168, 85, 247, 0.12)" }}
             >
-              <Github size={16} />
+              <SiGithub size={17} />
             </a>
             <a
               href={CONTACTS.linkedin}
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
-              className="glass rounded-full p-2.5 transition-transform hover:-translate-y-0.5"
+              className="glass flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 hover:-translate-y-1 hover:scale-110"
+              style={{ color: "#0A66C2", backgroundColor: "rgba(10, 102, 194, 0.12)" }}
             >
-              <Linkedin size={16} />
+              <FaLinkedin size={17} />
             </a>
             <a
               href={`mailto:${CONTACTS.email}`}
               aria-label="Email"
-              className="glass rounded-full p-2.5 transition-transform hover:-translate-y-0.5"
+              className="glass flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 hover:-translate-y-1 hover:scale-110"
+              style={{ color: "#EA4335", backgroundColor: "rgba(234, 67, 53, 0.12)" }}
             >
-              <Mail size={16} />
+              <SiGmail size={17} />
             </a>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

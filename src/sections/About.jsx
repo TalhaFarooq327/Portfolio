@@ -2,7 +2,7 @@ import profile from "@/assets/profile.jpg";
 import { Reveal, SectionHeading } from "../components/Section";
 
 const STATS = [
-  { value: "3+", label: "Shipped Projects" },
+  { value: "5+", label: "Shipped Projects" },
   { value: "AI", label: "Enthusiast" },
   { value: "React", label: "Developer" },
 ];
@@ -44,13 +44,11 @@ export function About() {
           <div>
             <Reveal delay={0.1}>
               <p className="text-lg leading-relaxed text-muted-foreground">
-                I'm a final-year Software Engineering student (2022–2026) at the{" "}
+                I'm a Software Engineer graduated from{" "}
                 <span className="text-foreground">
                   University of Management and Technology, Lahore
                 </span>
-                . I'm passionate about frontend development, React.js and AI applications — and
-                most interested in solving real-world problems through software that feels fast,
-                clear and considered.
+                . I'm passionate about frontend development, React.js, and AI-powered applications, with a strong focus on building fast, intuitive, and user-centric digital experiences that solve real-world problems.
               </p>
             </Reveal>
 
