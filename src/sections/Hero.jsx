@@ -104,13 +104,13 @@ export function Hero() {
             Download Resume
           </a>
 
-          <a
-            href={`mailto:${CONTACTS.email}`}
+          <button
+            onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
             className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm sm:text-base font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all duration-300 hover:bg-black/5 dark:hover:bg-white/5"
           >
             <Mail size={17} className="text-slate-500 dark:text-slate-400" />
             Contact Me
-          </a>
+          </button>
         </motion.div>
       </div>
     </section>

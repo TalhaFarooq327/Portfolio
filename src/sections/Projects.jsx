@@ -33,26 +33,28 @@ const ALL_PROJECTS = [
     liveDemo: "https://psoriasisai.netlify.app/",
     github: "https://github.com/TalhaFarooq327/Psoriasis-AI",
   },
-  {
-    title: "Todo App",
-    featured: false,
-    image: todo,
-    description: "A focused task manager built around fast input and calm, distraction-free UI.",
-    stack: ["React.js", "JavaScript", "CSS3"],
-    features: ["Add tasks", "Delete tasks", "Mark tasks as completed", "Responsive UI"],
-    liveDemo: "https://to-do-list-with-react-chi.vercel.app/",
-    github: "https://github.com/TalhaFarooq327/ToDo-List-with-React",
-  },
-  {
-    title: "Calculator App",
-    featured: false,
-    image: calculator,
-    description: "An expression-based calculator with instant feedback and a clean interface.",
-    stack: ["JavaScript", "HTML5", "CSS3"],
-    features: ["Real-time calculations", "Expression evaluation", "Clean user interface", "Show history"],
-    liveDemo: "https://calculator-snowy-tau-29.vercel.app/",
-    github: "https://github.com/TalhaFarooq327/Calculator",
-  },
+  /*
+ {
+   title: "Todo App",
+   featured: false,
+   image: todo,
+   description: "A focused task manager built around fast input and calm, distraction-free UI.",
+   stack: ["React.js", "JavaScript", "CSS3"],
+   features: ["Add tasks", "Delete tasks", "Mark tasks as completed", "Responsive UI"],
+   liveDemo: "https://to-do-list-with-react-chi.vercel.app/",
+   github: "https://github.com/TalhaFarooq327/ToDo-List-with-React",
+ },
+ {
+   title: "Calculator App",
+   featured: false,
+   image: calculator,
+   description: "An expression-based calculator with instant feedback and a clean interface.",
+   stack: ["JavaScript", "HTML5", "CSS3"],
+   features: ["Real-time calculations", "Expression evaluation", "Clean user interface", "Show history"],
+   liveDemo: "https://calculator-snowy-tau-29.vercel.app/",
+   github: "https://github.com/TalhaFarooq327/Calculator",
+ },
+ */
 ];
 
 function Tilt({ children, className }) {
