@@ -23,6 +23,7 @@ import {
   SiPostman,
   SiCplusplus,
   SiC,
+  SiEmailjs,
 } from "react-icons/si";
 import { FaJava, FaCss3Alt } from "react-icons/fa";
 
@@ -49,6 +50,7 @@ const TECH_DETAILS = {
   "Java": { icon: FaJava, color: "#ED8B00" },
   "C++": { icon: SiCplusplus, color: "#00599C" },
   "C": { icon: SiC, color: "#A8B9CC" },
+  "EmailJS": { icon: SiEmailjs, color: "#007BFF" },
 };
 
 export function TechStack() {
