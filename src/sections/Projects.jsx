@@ -1,11 +1,12 @@
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
-import { ExternalLink, Github } from "lucide-react";
+import { ExternalLink, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import psoriasis from "@/assets/project-psoriasis.jpg";
 import todo from "@/assets/project-todo.jpg";
 import calculator from "@/assets/project-calculator.jpg";
 import { SectionHeading } from "../components/Section";
 
-const PROJECTS = [
+const ALL_PROJECTS = [
   {
     title: "Psoriasis AI",
     featured: true,
@@ -81,14 +82,21 @@ function Tilt({ children, className }) {
   );
 }
 
-export function Projects() {
+export function Projects({ featuredOnly = false }) {
+  const projectsToDisplay = featuredOnly
+    ? ALL_PROJECTS.filter((p) => p.featured)
+    : ALL_PROJECTS;
+
   return (
-    <section id="projects" className="relative px-6 py-28">
+    <section id="projects" className="relative px-6 py-20">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading eyebrow="Selected Work" title="Projects worth showing." />
+        <SectionHeading
+          eyebrow={featuredOnly ? "Featured Work" : "All Projects"}
+          title={featuredOnly ? "Featured Project." : "Projects worth showing."}
+        />
 
         <div className="grid gap-6 lg:grid-cols-2">
-          {PROJECTS.map((p, i) => (
+          {projectsToDisplay.map((p, i) => (
             <motion.article
               key={p.title}
               initial={{ opacity: 0, y: 24 }}
@@ -111,22 +119,22 @@ export function Projects() {
                       className="h-56 w-full object-fill transition-transform duration-700 group-hover:scale-105 lg:h-full"
                     />
                     {p.featured && (
-                      <span className="glass absolute top-4 left-4 rounded-full px-3 py-1 text-[11px] tracking-widest uppercase">
+                      <span className="glass absolute top-4 left-4 rounded-full px-3 py-1 text-[11px] tracking-widest uppercase font-medium">
                         Featured
                       </span>
                     )}
                   </div>
 
                   <div className="flex flex-col p-6">
-                    <h3 className="font-display text-2xl font-semibold">{p.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    <h3 className="font-display text-2xl font-semibold text-slate-900 dark:text-white">{p.title}</h3>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                       {p.description}
                     </p>
 
-                    <ul className="mt-5 space-y-1.5 text-sm text-muted-foreground">
+                    <ul className="mt-5 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
                       {p.features.map((f) => (
                         <li key={f} className="flex items-center gap-2">
-                          <span className="h-1 w-1 rounded-full bg-glow-purple" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-purple-500" />
                           {f}
                         </li>
                       ))}
@@ -136,7 +144,7 @@ export function Projects() {
                       {p.stack.map((s) => (
                         <span
                           key={s}
-                          className="rounded-full border border-glass-border px-2.5 py-1 text-[11px] text-muted-foreground"
+                          className="rounded-full border border-slate-300 dark:border-slate-700 px-2.5 py-1 text-[11px] text-slate-600 dark:text-slate-300"
                         >
                           {s}
                         </span>
@@ -148,7 +156,7 @@ export function Projects() {
                         href={p.liveDemo}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
+                        className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white transition-transform hover:-translate-y-0.5"
                         style={{
                           background: "linear-gradient(120deg, var(--glow-blue), var(--glow-purple))",
                         }}
@@ -173,7 +181,19 @@ export function Projects() {
             </motion.article>
           ))}
         </div>
+
+        {featuredOnly && (
+          <div className="mt-12 text-center">
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/20 px-8 py-3.5 text-base font-semibold text-purple-600 dark:text-purple-300 transition-all duration-300 hover:scale-[1.03]"
+            >
+              View All Projects ({ALL_PROJECTS.length}) <ArrowRight size={18} />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );
 }
+

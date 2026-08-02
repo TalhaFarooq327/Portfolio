@@ -9,19 +9,36 @@ const STATS = [
 
 export function About() {
   return (
-    <section id="about" className="relative px-6 py-28">
+    <section id="about" className="relative px-6 py-20">
       <div className="mx-auto max-w-6xl">
         <SectionHeading eyebrow="About" title="Engineering with intent." />
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <Reveal className="glass glow-shadow overflow-hidden rounded-[2rem] p-2">
-            <img
-              src={profile}
-              alt="Portrait of Talha Farooq"
-              loading="lazy"
-              width={800}
-              height={1000}
-              className="h-full w-full rounded-[1.6rem] object-cover"
-            />
+        <div className="grid gap-10 lg:grid-cols-[auto_1fr] items-center pt-20">
+          <Reveal className="flex justify-center">
+            <div className="relative group">
+
+              {/* Circular Avatar Container */}
+              <div className="relative h-60 w-60 sm:h-72 sm:w-72 overflow-hidden rounded-full border-4 border-background bg-card p-1 shadow-2xl">
+                <img
+                  src={profile}
+                  alt="Portrait of Talha Farooq"
+                  loading="lazy"
+                  width={400}
+                  height={400}
+                  className="h-full w-full rounded-full object-cover object-[50%_20%] scale-125 transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+
+              {/* LinkedIn / GitHub Style Status Badge */}
+              <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3.5 py-1.5 shadow-lg">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                </span>
+                <span className="text-xs font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap">
+                  Open for Opportunities
+                </span>
+              </div>
+            </div>
           </Reveal>
 
           <div>

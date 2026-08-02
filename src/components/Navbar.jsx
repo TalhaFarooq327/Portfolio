@@ -1,12 +1,16 @@
 import { motion, useScroll, useMotionValueEvent } from "motion/react";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { NAV_LINKS } from "../data";
 
 export function Navbar() {
+  const navigate = useNavigate();
+  const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(true);
+  const [activeTab, setActiveTab] = useState("about");
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 24));
@@ -15,9 +19,67 @@ export function Navbar() {
     document.documentElement.classList.toggle("dark", dark);
   }, [dark]);
 
+  useEffect(() => {
+    if (location.pathname === "/projects") {
+      setActiveTab("projects");
+      return;
+    }
+
+    const handleScroll = () => {
+      const scrollPos = window.scrollY + 250;
+      for (let i = NAV_LINKS.length - 1; i >= 0; i--) {
+        const link = NAV_LINKS[i];
+        const el = document.getElementById(link.id);
+        if (el && el.offsetTop <= scrollPos) {
+          setActiveTab(link.id);
+          break;
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [location.pathname]);
+
   const go = (id) => {
     setOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (id === "projects") {
+      setActiveTab("projects");
+      navigate("/projects");
+      return;
+    }
+
+    setActiveTab(id);
+    if (location.pathname !== "/") {
+      navigate("/");
+      setTimeout(() => {
+        if (id === "home") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          const el = document.getElementById(id);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      }, 100);
+    } else {
+      if (id === "home") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
+  };
+
+  const handleLogoClick = () => {
+    if (location.pathname !== "/") {
+      navigate("/");
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   return (
@@ -29,26 +91,33 @@ export function Navbar() {
     >
       <nav
         className={`glass flex w-full max-w-3xl items-center justify-between rounded-full px-3 py-2 transition-all duration-500 ${
-          scrolled ? "glow-shadow" : ""
+          scrolled ? "glow-shadow border-white/20" : ""
         }`}
       >
         <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="ml-2 font-display text-sm font-semibold tracking-[0.25em] text-gradient"
+          onClick={handleLogoClick}
+          className="ml-2 font-display text-sm font-semibold tracking-[0.25em] text-gradient cursor-pointer"
         >
           TALHA
         </button>
 
         <div className="hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map((l) => (
-            <button
-              key={l.id}
-              onClick={() => go(l.id)}
-              className="rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-            >
-              {l.label}
-            </button>
-          ))}
+          {NAV_LINKS.map((l) => {
+            const isActive = activeTab === l.id;
+            return (
+              <button
+                key={l.id}
+                onClick={() => go(l.id)}
+                className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-300 cursor-pointer ${
+                  isActive
+                    ? "bg-[#252c3d] text-white border border-white/15 shadow-sm"
+                    : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                }`}
+              >
+                {l.label}
+              </button>
+            );
+          })}
         </div>
 
         <div className="flex items-center gap-1">
@@ -79,7 +148,11 @@ export function Navbar() {
             <button
               key={l.id}
               onClick={() => go(l.id)}
-              className="block w-full rounded-xl px-4 py-3 text-left text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
+              className={`block w-full rounded-xl px-4 py-3 text-left text-sm transition-colors ${
+                activeTab === l.id
+                  ? "bg-secondary text-foreground font-medium"
+                  : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+              }`}
             >
               {l.label}
             </button>
@@ -89,3 +162,5 @@ export function Navbar() {
     </motion.header>
   );
 }
+
+

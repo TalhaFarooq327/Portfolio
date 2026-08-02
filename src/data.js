@@ -1,19 +1,22 @@
 export const NAV_LINKS = [
-  { id: "about", label: "About", path: "/about" },
-  { id: "stack", label: "Stack", path: "/" },
-  { id: "projects", label: "Projects", path: "/projects" },
-  { id: "experience", label: "Experience", path: "/" },
-  { id: "contact", label: "Contact", path: "/contact" },
+  { id: "home", label: "Home", path: "#home" },
+  { id: "about", label: "About", path: "#about" },
+  { id: "stack", label: "Stack", path: "#stack" },
+  { id: "projects", label: "Projects", path: "#projects" },
+  { id: "experience", label: "Experience", path: "#experience" },
+  { id: "contact", label: "Contact", path: "#contact" },
 ];
 
 export const STACK_GROUPS = [
   { title: "Frontend", items: ["React.js", "HTML5", "CSS3", "Tailwind CSS", "JavaScript"] },
-  { title: "Backend", items: ["FastAPI", "Python"] },
-  { title: "AI & Machine Learning", items: ["TensorFlow", "Keras"] },
-  { title: "Database", items: ["Supabase"] },
+  { title: "Backend", items: ["FastAPI", "Python", "MySQL", "Supabase", "PostgreSQL"] },
   {
-    title: "Tools",
-    items: ["Git", "GitHub", "Vercel", "Netlify", "Hugging Face", "Selenium"],
+    title: "Tech & Tools",
+    items: ["Git", "GitHub", "Vercel", "Netlify", "Hugging Face", "Selenium", "Docker", "Postman"],
+  },
+  {
+    title: "Programming Languages",
+    items: ["Python", "JavaScript", "Java", "C++", "C"],
   },
 ];
 
