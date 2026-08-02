@@ -48,7 +48,7 @@ export const TIMELINE = [
 ];
 
 export const CONTACTS = {
-  email: "talhafaroooq327@gmail.com",
+  email: "talhafarooq327@gmail.com",
   github: "https://github.com/TalhaFarooq327",
   linkedin: "https://linkedin.com/in/talha-farooq327",
 };

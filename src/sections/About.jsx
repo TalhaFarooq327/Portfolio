@@ -12,7 +12,7 @@ export function About() {
     <section id="about" className="relative px-6 py-20">
       <div className="mx-auto max-w-6xl">
         <SectionHeading eyebrow="About" title="Engineering with intent." />
-        <div className="grid gap-10 lg:grid-cols-[auto_1fr] items-center pt-20">
+        <div className="grid gap-10 lg:grid-cols-[auto_1fr] items-center pt-10">
           <Reveal className="flex justify-center">
             <div className="relative group">
 
