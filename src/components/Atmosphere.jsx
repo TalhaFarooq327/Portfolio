@@ -61,8 +61,8 @@ export function Atmosphere() {
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.15,
-        vy: (Math.random() - 0.5) * 0.15,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
         r: Math.random() * 1.5 + 0.3,
         a: Math.random() * 0.45 + 0.1,
       }));
