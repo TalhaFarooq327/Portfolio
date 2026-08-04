@@ -2,8 +2,8 @@ import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { ExternalLink, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import psoriasis from "@/assets/project-psoriasis.jpg";
-import todo from "@/assets/project-todo.jpg";
-import calculator from "@/assets/project-calculator.jpg";
+// import todo from "@/assets/project-todo.jpg";
+// import calculator from "@/assets/project-calculator.jpg";
 import { SectionHeading } from "../components/Section";
 
 const ALL_PROJECTS = [
@@ -85,9 +85,7 @@ function Tilt({ children, className }) {
 }
 
 export function Projects({ featuredOnly = false }) {
-  const projectsToDisplay = featuredOnly
-    ? ALL_PROJECTS.filter((p) => p.featured)
-    : ALL_PROJECTS;
+  const projectsToDisplay = featuredOnly ? ALL_PROJECTS.filter((p) => p.featured) : ALL_PROJECTS;
 
   return (
     <section id="projects" className="relative px-6 py-20">
@@ -128,7 +126,9 @@ export function Projects({ featuredOnly = false }) {
                   </div>
 
                   <div className="flex flex-col p-6">
-                    <h3 className="font-display text-2xl font-semibold text-slate-900 dark:text-white">{p.title}</h3>
+                    <h3 className="font-display text-2xl font-semibold text-slate-900 dark:text-white">
+                      {p.title}
+                    </h3>
                     <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                       {p.description}
                     </p>
@@ -160,7 +160,8 @@ export function Projects({ featuredOnly = false }) {
                         rel="noreferrer"
                         className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white transition-transform hover:-translate-y-0.5"
                         style={{
-                          background: "linear-gradient(120deg, var(--glow-blue), var(--glow-purple))",
+                          background:
+                            "linear-gradient(120deg, var(--glow-blue), var(--glow-purple))",
                         }}
                       >
                         <ExternalLink size={14} /> Live Demo
@@ -198,4 +199,3 @@ export function Projects({ featuredOnly = false }) {
     </section>
   );
 }
-

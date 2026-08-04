@@ -12,7 +12,7 @@ export const STACK_GROUPS = [
   { title: "Backend", items: ["FastAPI", "Python", "MySQL", "Supabase", "PostgreSQL"] },
   {
     title: "Tech & Tools",
-    items: ["Git", "GitHub", "Vercel", "Netlify", "Hugging Face", "Selenium", "Docker","EmailJS"],
+    items: ["Git", "GitHub", "Vercel", "Netlify", "Hugging Face", "Selenium", "Docker", "EmailJS"],
   },
   {
     title: "Programming Languages",
@@ -44,7 +44,7 @@ export const TIMELINE = [
     title: "Freelance Web Project",
     org: "Solarium Shutters and Blinds",
     body: "Designing and developing a modern e-commerce platform for a client.",
-  }
+  },
 ];
 
 export const CONTACTS = {

@@ -1,6 +1,4 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
 import { Projects } from "../sections/Projects";
 import { Footer } from "../sections/Footer";
 
@@ -10,8 +8,7 @@ export function ProjectsPage() {
   }, []);
 
   return (
-    <div className="pt-8 pb-1 min-h-screen">
-
+    <div className="pt-20 pb-1 min-h-screen">
       <Projects featuredOnly={false} />
       <Footer />
     </div>

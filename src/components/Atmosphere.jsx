@@ -82,9 +82,7 @@ export function Atmosphere() {
         }
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = isDark
-          ? `rgba(180, 200, 255, ${p.a})`
-          : `rgba(99, 102, 241, ${p.a * 0.6})`;
+        ctx.fillStyle = isDark ? `rgba(180, 200, 255, ${p.a})` : `rgba(99, 102, 241, ${p.a * 0.6})`;
         ctx.fill();
       }
       frame = requestAnimationFrame(draw);
@@ -100,10 +98,13 @@ export function Atmosphere() {
   }, []);
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 bg-background transition-colors duration-500 overflow-hidden">
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-0 -z-10 bg-background transition-colors duration-500 overflow-hidden"
+    >
       {/* Background Grid Pattern */}
       <div className="absolute inset-0 grid-lines opacity-100" />
-      
+
       {/* Upper Left Ambient Gradient Orb */}
       <div className="absolute -top-36 -left-36 h-[40rem] w-[40rem] rounded-full opacity-40 blur-[130px] bg-gradient-to-br from-blue-600/40 via-purple-600/35 to-transparent dark:from-blue-600/50 dark:via-purple-600/40" />
 
@@ -121,6 +122,3 @@ export function Atmosphere() {
     </div>
   );
 }
-
-
-

@@ -51,4 +51,3 @@ PRs are welcome — open an issue or submit a pull request for fixes or improvem
 
 - Email: talhafaroooq327@gmail.com
 - GitHub: https://github.com/TalhaFarooq327
-

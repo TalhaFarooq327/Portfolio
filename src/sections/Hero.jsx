@@ -67,8 +67,8 @@ export function Hero() {
           transition={{ delay: 0.35, duration: 0.7 }}
           className="mt-8 max-w-2xl text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-300 font-normal leading-relaxed"
         >
-          I build modern web applications and AI-powered solutions with a focus on
-          performance, usability, and clean design.
+          I build modern web applications and AI-powered solutions with a focus on performance,
+          usability, and clean design.
         </motion.p>
 
         {/* Animated Currently Crafting Line */}
@@ -105,7 +105,9 @@ export function Hero() {
           </a>
 
           <button
-            onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+            onClick={() =>
+              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
+            }
             className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm sm:text-base font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all duration-300 hover:bg-black/5 dark:hover:bg-white/5"
           >
             <Mail size={17} className="text-slate-500 dark:text-slate-400" />
@@ -116,5 +118,3 @@ export function Hero() {
     </section>
   );
 }
-
-

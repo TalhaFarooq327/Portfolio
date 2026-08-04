@@ -15,7 +15,6 @@ export function About() {
         <div className="grid gap-10 lg:grid-cols-[auto_1fr] items-center pt-10">
           <Reveal className="flex justify-center">
             <div className="relative group">
-
               {/* Circular Avatar Container */}
               <div className="relative h-60 w-60 sm:h-72 sm:w-72 overflow-hidden rounded-full border-4 border-background bg-card p-1 shadow-2xl">
                 <img
@@ -48,7 +47,9 @@ export function About() {
                 <span className="text-foreground">
                   University of Management and Technology, Lahore
                 </span>
-                . I'm passionate about frontend development, React.js, and AI-powered applications, with a strong focus on building fast, intuitive, and user-centric digital experiences that solve real-world problems.
+                . I'm passionate about frontend development, React.js, and AI-powered applications,
+                with a strong focus on building fast, intuitive, and user-centric digital
+                experiences that solve real-world problems.
               </p>
             </Reveal>
 

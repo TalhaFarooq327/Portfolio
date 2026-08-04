@@ -10,7 +10,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(true);
-  const [activeTab, setActiveTab] = useState("about");
+  const [activeTab, setActiveTab] = useState("home");
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 24));
@@ -26,9 +26,15 @@ export function Navbar() {
     }
 
     const handleScroll = () => {
+      if (window.scrollY < 150) {
+        setActiveTab("home");
+        return;
+      }
+
       const scrollPos = window.scrollY + 250;
       for (let i = NAV_LINKS.length - 1; i >= 0; i--) {
         const link = NAV_LINKS[i];
+        if (link.id === "home") continue;
         const el = document.getElementById(link.id);
         if (el && el.offsetTop <= scrollPos) {
           setActiveTab(link.id);
@@ -37,6 +43,7 @@ export function Navbar() {
       }
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [location.pathname]);
@@ -162,5 +169,3 @@ export function Navbar() {
     </motion.header>
   );
 }
-
-

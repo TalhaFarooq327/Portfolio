@@ -43,7 +43,7 @@ const CARDS = [
 export function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [loading, setLoading] = useState(false);
-  const [sent, setSent]       = useState(false);
+  const [sent, setSent] = useState(false);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -59,16 +59,16 @@ export function Contact() {
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         {
-          name:    form.name,
-          email:   form.email,
+          name: form.name,
+          email: form.email,
           message: form.message,
         },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
       );
       toast.success("Message sent! I'll get back to you soon 🚀");
       setForm({ name: "", email: "", message: "" });
       setSent(true);
-    } catch (error) {
+    } catch {
       toast.error("Failed to send message. Please try again later.");
     } finally {
       setLoading(false);
