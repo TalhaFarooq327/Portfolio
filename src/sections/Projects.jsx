@@ -1,10 +1,13 @@
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { motion } from "motion/react";
 import { ExternalLink, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import psoriasis from "@/assets/project-psoriasis.jpg";
-// import todo from "@/assets/project-todo.jpg";
-// import calculator from "@/assets/project-calculator.jpg";
+import todo from "@/assets/project-todo.jpg";
+import calculator from "@/assets/project-calculator.jpg";
 import { SectionHeading } from "../components/Section";
+import EmotionsJar from "@/assets/Emotions-Jar.jpg";
+import Solarium from "@/assets/solarium-shutters-and-blinds.jpg";
+import { TECH_DETAILS } from "../techDetails";
 
 const ALL_PROJECTS = [
   {
@@ -24,65 +27,81 @@ const ALL_PROJECTS = [
       "Hugging Face",
     ],
     features: [
-      "Real-time predictions",
-      "Secure authentication",
-      "Responsive UI",
-      "AI model integration",
-      "Online deployment",
+      "Trained and deployed a deep learning model for real-time psoriasis detection from skin images",
+      "Built a responsive React.js frontend integrated with a FastAPI backend",
+      "Implemented secure authentication and data management with Supabase",
+      "Deployed via Netlify and Hugging Face for public access",
     ],
     liveDemo: "https://psoriasisai.netlify.app/",
     github: "https://github.com/TalhaFarooq327/Psoriasis-AI",
   },
-  /*
- {
-   title: "Todo App",
-   featured: false,
-   image: todo,
-   description: "A focused task manager built around fast input and calm, distraction-free UI.",
-   stack: ["React.js", "JavaScript", "CSS3"],
-   features: ["Add tasks", "Delete tasks", "Mark tasks as completed", "Responsive UI"],
-   liveDemo: "https://to-do-list-with-react-chi.vercel.app/",
-   github: "https://github.com/TalhaFarooq327/ToDo-List-with-React",
- },
- {
-   title: "Calculator App",
-   featured: false,
-   image: calculator,
-   description: "An expression-based calculator with instant feedback and a clean interface.",
-   stack: ["JavaScript", "HTML5", "CSS3"],
-   features: ["Real-time calculations", "Expression evaluation", "Clean user interface", "Show history"],
-   liveDemo: "https://calculator-snowy-tau-29.vercel.app/",
-   github: "https://github.com/TalhaFarooq327/Calculator",
- },
- */
+
+  {
+    title: "Solarium Shutters & Blinds",
+    featured: true,
+    image: Solarium,
+    description: "A luxury bespoke shutters & blinds business web application with a full product showcase, quote request system, and automated email dispatch.",
+    stack: [
+      "React.js",
+      "Vite",
+      "Tailwind CSS",
+      "JavaScript",
+      "Resend API",
+      "Hostinger",
+    ],
+    features: [
+      "Custom hash-based routing without third-party routers for smooth navigation across product pages and views",
+      "Deep-dive product pages with image carousels, tabbed specs, and lightbox previews",
+      "Automated quote system with dual email dispatch for instant admin lead alerts and branded customer confirmations",
+    ],
+    liveDemo: "https://solariumshuttersandblinds.netlify.app/",
+    github: "https://github.com/TalhaFarooq327/Solarium-shutters-and-blinds",
+  },
+
+  {
+    title: "Emotions Jar",
+    featured: false,
+    image: EmotionsJar,
+    description: "A reflective app that pairs emotional states with relevant Quranic verses, offering a moment of comfort and perspective.",
+    stack: [
+      "React.js",
+      "Vite",
+      "JavaScript",
+      "CSS",
+    ],
+    features: [
+      "Matches emotions to verses using a randomized selection engine",
+      "Custom themes and colors for each emotion",
+      "Clean, modern UI with smooth animations",
+      "Fully accessible design",
+    ],
+    liveDemo: "https://emotions-jar.vercel.app/",
+    github: "https://github.com/TalhaFarooq327/Emotions-Jar",
+  },
+
+  {
+    title: "Todo App",
+    featured: false,
+    image: todo,
+    description: "A focused task manager built around fast input and calm, distraction-free UI.",
+    stack: ["React.js", "JavaScript", "CSS3"],
+    features: ["Add tasks", "Delete tasks", "Mark tasks as completed", "Responsive UI"],
+    liveDemo: "https://to-do-list-with-react-chi.vercel.app/",
+    github: "https://github.com/TalhaFarooq327/ToDo-List-with-React",
+  },
+  {
+    title: "Calculator App",
+    featured: false,
+    image: calculator,
+    description: "An expression-based calculator with instant feedback and a clean interface.",
+    stack: ["JavaScript", "HTML5", "CSS3"],
+    features: ["Real-time calculations", "Expression evaluation", "Clean user interface", "Show history"],
+    liveDemo: "https://calculator-snowy-tau-29.vercel.app/",
+    github: "https://github.com/TalhaFarooq327/Calculator",
+  },
+
 ];
 
-function Tilt({ children, className }) {
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 150, damping: 18 });
-  const sy = useSpring(my, { stiffness: 150, damping: 18 });
-  const rotateX = useTransform(sy, [-0.5, 0.5], [6, -6]);
-  const rotateY = useTransform(sx, [-0.5, 0.5], [-6, 6]);
-
-  return (
-    <motion.div
-      onMouseMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        mx.set((e.clientX - r.left) / r.width - 0.5);
-        my.set((e.clientY - r.top) / r.height - 0.5);
-      }}
-      onMouseLeave={() => {
-        mx.set(0);
-        my.set(0);
-      }}
-      style={{ rotateX, rotateY, transformPerspective: 1200 }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 export function Projects({ featuredOnly = false }) {
   const projectsToDisplay = featuredOnly ? ALL_PROJECTS.filter((p) => p.featured) : ALL_PROJECTS;
@@ -105,7 +124,7 @@ export function Projects({ featuredOnly = false }) {
               transition={{ duration: 0.5, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
               className={p.featured ? "lg:col-span-2" : ""}
             >
-              <Tilt className="glass group h-full overflow-hidden rounded-[2rem] p-2 transition-shadow duration-500 hover:glow-shadow">
+              <div className="glass group h-full overflow-hidden rounded-[2rem] p-2 transition-shadow duration-500 hover:glow-shadow">
                 <div
                   className={`grid h-full gap-2 ${p.featured ? "lg:grid-cols-[1.05fr_0.95fr]" : ""}`}
                 >
@@ -143,14 +162,25 @@ export function Projects({ featuredOnly = false }) {
                     </ul>
 
                     <div className="mt-6 flex flex-wrap gap-2">
-                      {p.stack.map((s) => (
-                        <span
-                          key={s}
-                          className="rounded-full border border-slate-300 dark:border-slate-700 px-2.5 py-1 text-[11px] text-slate-600 dark:text-slate-300"
-                        >
-                          {s}
-                        </span>
-                      ))}
+                      {p.stack.map((s) => {
+                        const detail = TECH_DETAILS[s];
+                        const Icon = detail?.icon;
+                        const color = detail?.color;
+                        return (
+                          <span
+                            key={s}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 dark:border-slate-700 bg-secondary/40 px-2.5 py-1 text-[11px] text-slate-600 dark:text-slate-300 transition-all duration-200 hover:scale-105"
+                          >
+                            {Icon && (
+                              <Icon
+                                className="h-3 w-3 shrink-0"
+                                style={{ color }}
+                              />
+                            )}
+                            {s}
+                          </span>
+                        );
+                      })}
                     </div>
 
                     <div className="mt-7 flex flex-wrap gap-3 pt-1">
@@ -180,7 +210,7 @@ export function Projects({ featuredOnly = false }) {
                     </div>
                   </div>
                 </div>
-              </Tilt>
+              </div>
             </motion.article>
           ))}
         </div>

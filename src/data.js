@@ -9,10 +9,10 @@ export const NAV_LINKS = [
 
 export const STACK_GROUPS = [
   { title: "Frontend", items: ["React.js", "HTML5", "CSS3", "Tailwind CSS", "JavaScript"] },
-  { title: "Backend", items: ["FastAPI", "Python", "MySQL", "Supabase", "PostgreSQL"] },
+  { title: "Backend", items: ["FastAPI", "Supabase", "PostgreSQL"] },
   {
     title: "Tech & Tools",
-    items: ["Git", "GitHub", "Vercel", "Netlify", "Hugging Face", "Selenium", "Docker", "EmailJS"],
+    items: ["Git", "GitHub", "Hostinger", "Resend", "Vercel", "Netlify", "Hugging Face", "Selenium", "Docker", "EmailJS"],
   },
   {
     title: "Programming Languages",

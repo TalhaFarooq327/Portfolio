@@ -1,57 +1,7 @@
 import { motion } from "motion/react";
 import { STACK_GROUPS } from "../data";
 import { SectionHeading } from "../components/Section";
-
-// Import brand icons from react-icons
-import {
-  SiReact,
-  SiHtml5,
-  SiTailwindcss,
-  SiJavascript,
-  SiFastapi,
-  SiPython,
-  SiMysql,
-  SiSupabase,
-  SiPostgresql,
-  SiGit,
-  SiGithub,
-  SiVercel,
-  SiNetlify,
-  SiHuggingface,
-  SiSelenium,
-  SiDocker,
-  SiPostman,
-  SiCplusplus,
-  SiC,
-} from "react-icons/si";
-import { FaJava, FaCss3Alt } from "react-icons/fa";
-import { Mail } from "lucide-react";
-
-// Map technology names to their corresponding icons and brand colors
-const TECH_DETAILS = {
-  "React.js": { icon: SiReact, color: "#61DAFB" },
-  HTML5: { icon: SiHtml5, color: "#E34F26" },
-  CSS3: { icon: FaCss3Alt, color: "#1572B6" },
-  "Tailwind CSS": { icon: SiTailwindcss, color: "#06B6D4" },
-  JavaScript: { icon: SiJavascript, color: "#F7DF1E" },
-  FastAPI: { icon: SiFastapi, color: "#009688" },
-  Python: { icon: SiPython, color: "#3776AB" },
-  MySQL: { icon: SiMysql, color: "#4479A1" },
-  Supabase: { icon: SiSupabase, color: "#3ECF8E" },
-  PostgreSQL: { icon: SiPostgresql, color: "#4169E1" },
-  Git: { icon: SiGit, color: "#F05032" },
-  GitHub: { icon: SiGithub, color: "#a855f7" },
-  Vercel: { icon: SiVercel, color: "#38bdf8" },
-  Netlify: { icon: SiNetlify, color: "#00C7B7" },
-  "Hugging Face": { icon: SiHuggingface, color: "#FFD21E" },
-  Selenium: { icon: SiSelenium, color: "#43B02A" },
-  Docker: { icon: SiDocker, color: "#2496ED" },
-  Postman: { icon: SiPostman, color: "#FF6C37" },
-  Java: { icon: FaJava, color: "#ED8B00" },
-  "C++": { icon: SiCplusplus, color: "#00599C" },
-  C: { icon: SiC, color: "#A8B9CC" },
-  EmailJS: { icon: Mail, color: "#007BFF" },
-};
+import { TECH_DETAILS } from "../techDetails";
 
 export function TechStack() {
   return (
