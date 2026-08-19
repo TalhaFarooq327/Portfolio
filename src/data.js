@@ -12,7 +12,18 @@ export const STACK_GROUPS = [
   { title: "Backend", items: ["FastAPI", "Supabase", "PostgreSQL"] },
   {
     title: "Tech & Tools",
-    items: ["Git", "GitHub", "Hostinger", "Resend", "Vercel", "Netlify", "Hugging Face", "Selenium", "Docker", "EmailJS"],
+    items: [
+      "Git",
+      "GitHub",
+      "Hostinger",
+      "Resend",
+      "Vercel",
+      "Netlify",
+      "Hugging Face",
+      "Selenium",
+      "Docker",
+      "EmailJS",
+    ],
   },
   {
     title: "Programming Languages",
