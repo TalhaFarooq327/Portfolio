@@ -87,7 +87,6 @@ export const PROJECTS = [
     featured: true,
     wide: false,
     image: cathedra,
-    domain: "cathedra.nyc",
     description:
       "A modern, responsive salon web application built for a New York City client, pairing a refined visual identity with seamless Booksy appointment booking.",
     stack: ["React.js", "JavaScript", "HTML5", "CSS3", "Booksy Integration"],

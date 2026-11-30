@@ -6,7 +6,6 @@ import {
   SiJavascript,
   SiFastapi,
   SiPython,
-  SiMysql,
   SiSupabase,
   SiPostgresql,
   SiGit,
@@ -16,7 +15,6 @@ import {
   SiHuggingface,
   SiSelenium,
   SiDocker,
-  SiPostman,
   SiCplusplus,
   SiC,
   SiVite,
@@ -27,7 +25,6 @@ import {
   SiThemoviedatabase,
 } from "react-icons/si";
 import { FaJava, FaCss3Alt, FaPlayCircle, FaCalendarCheck } from "react-icons/fa";
-import { MdEmail } from "react-icons/md";
 
 // Map technology names to their corresponding icons and brand colors
 export const TECH_DETAILS = {
@@ -41,7 +38,6 @@ export const TECH_DETAILS = {
   Python: { icon: SiPython, color: "#3776AB" },
   TensorFlow: { icon: SiTensorflow, color: "#FF6F00" },
   Keras: { icon: SiKeras, color: "#D00000" },
-  MySQL: { icon: SiMysql, color: "#4479A1" },
   Supabase: { icon: SiSupabase, color: "#3ECF8E" },
   PostgreSQL: { icon: SiPostgresql, color: "#4169E1" },
   Git: { icon: SiGit, color: "#F05032" },
@@ -51,21 +47,15 @@ export const TECH_DETAILS = {
   "Hugging Face": { icon: SiHuggingface, color: "#FFD21E" },
   Selenium: { icon: SiSelenium, color: "#43B02A" },
   Docker: { icon: SiDocker, color: "#2496ED" },
-  Postman: { icon: SiPostman, color: "#FF6C37" },
   Java: { icon: FaJava, color: "#ED8B00" },
   "C++": { icon: SiCplusplus, color: "#00599C" },
   C: { icon: SiC, color: "#A8B9CC" },
-  EmailJS: { icon: MdEmail, color: "#FF7F00" },
   Vite: { icon: SiVite, color: "#646CFF" },
   Hostinger: { icon: SiHostinger, color: "#673DE6" },
   Resend: { icon: SiResend, color: "#5865F2" },
   "Resend API": { icon: SiResend, color: "#5865F2" },
   "TMDB API": { icon: SiThemoviedatabase, color: "#01B4E4" },
-  TMDB: { icon: SiThemoviedatabase, color: "#01B4E4" },
   "VidSrc API": { icon: FaPlayCircle, color: "#E11D48" },
-  VidSrc: { icon: FaPlayCircle, color: "#E11D48" },
   "Vanilla CSS": { icon: FaCss3Alt, color: "#1572B6" },
-  "Vanilla JS": { icon: SiJavascript, color: "#F7DF1E" },
-  Vanilla: { icon: FaCss3Alt, color: "#1572B6" },
   "Booksy Integration": { icon: FaCalendarCheck, color: "#00A3AD" },
 };

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ExternalLink, ArrowRight, Globe } from "lucide-react";
+import { ExternalLink, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SectionHeading } from "../components/Section";
 import { PROJECTS, PROJECT_CATEGORIES } from "../data";
@@ -13,30 +13,15 @@ function ProjectMedia({ project, isWide }) {
         isWide ? "lg:self-center" : ""
       }`}
     >
-      {project.image ? (
-        <img
-          src={project.image}
-          alt={`${project.title} interface preview`}
-          loading="lazy"
-          decoding="async"
-          width={1280}
-          height={720}
-          className="h-full w-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
-        />
-      ) : (
-        <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-slate-900 via-[#161c2e] to-[#231942] p-6 text-center text-white">
-          <div aria-hidden className="grid-lines absolute inset-0 opacity-40" />
-          <div className="relative z-10 flex flex-col items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-medium text-slate-200">
-              <Globe size={13} className="text-sky-400" />
-              {project.domain || "Live Production Site"}
-            </span>
-            <p className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-              {project.title}
-            </p>
-          </div>
-        </div>
-      )}
+      <img
+        src={project.image}
+        alt={`${project.title} interface preview`}
+        loading="lazy"
+        decoding="async"
+        width={1280}
+        height={720}
+        className="h-full w-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
+      />
     </div>
   );
 }
