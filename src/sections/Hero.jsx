@@ -1,10 +1,9 @@
 import { motion } from "motion/react";
-import { Download, Mail } from "lucide-react";
+import { FileText, Mail } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { CONTACTS } from "../data";
 
-const ROLES = ["React Interfaces", "AI Applications", "Clean Design Systems"];
+const ROLES = ["React Interfaces", "AI Applications", "Client Web Platforms"];
 
 function Typing() {
   const [i, setI] = useState(0);
@@ -55,9 +54,9 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-1 text-5xl sm:text-7xl md:text-8xl lg:text-[4.5rem] font-bold tracking-tight text-gradient leading-[1.08]"
+          className="mt-1 text-4xl sm:text-6xl md:text-7xl lg:text-[4.25rem] font-bold tracking-tight text-gradient leading-[1.08]"
         >
-          Web Developer
+          Full-Stack & AI Engineer
         </motion.h2>
 
         {/* Subtitle / Paragraph */}
@@ -97,11 +96,12 @@ export function Hero() {
 
           <a
             href="/talha-farooq-resume.pdf"
-            download
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 dark:border-slate-700/80 dark:bg-[#101626]/90 dark:text-slate-200 dark:hover:border-slate-500 dark:hover:bg-[#182035] dark:hover:text-white px-6 py-3 text-sm sm:text-base font-medium transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
           >
-            <Download size={17} className="text-slate-600 dark:text-slate-300" />
-            Download Resume
+            <FileText size={17} className="text-slate-600 dark:text-slate-300" />
+            View Resume
           </a>
 
           <button

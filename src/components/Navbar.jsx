@@ -1,5 +1,5 @@
 import { motion, useScroll, useMotionValueEvent } from "motion/react";
-import { Moon, Sun, Menu, X } from "lucide-react";
+import { Moon, Sun, Menu, X, FileText } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { NAV_LINKS } from "../data";
@@ -25,7 +25,10 @@ export function Navbar() {
       return;
     }
 
-    const handleScroll = () => {
+    let rafId = null;
+
+    const updateActiveFromScroll = () => {
+      rafId = null;
       if (window.scrollY < 150) {
         setActiveTab("home");
         return;
@@ -43,9 +46,18 @@ export function Navbar() {
       }
     };
 
-    handleScroll();
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateActiveFromScroll);
+      }
+    };
+
+    updateActiveFromScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, [location.pathname]);
 
   const go = (id) => {
@@ -128,6 +140,15 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-1">
+          <a
+            href="/talha-farooq-resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-glass-border bg-secondary/50 px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-secondary"
+          >
+            <FileText size={13} />
+            Resume
+          </a>
           <button
             aria-label="Toggle theme"
             onClick={() => setDark((d) => !d)}

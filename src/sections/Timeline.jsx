@@ -14,7 +14,7 @@ export function Timeline() {
   return (
     <section id="experience" className="relative px-6 py-20">
       <div className="mx-auto max-w-4xl">
-        <SectionHeading eyebrow="Experience" title="The road so far." />
+        <SectionHeading eyebrow="Experience & Education" title="The road so far." />
         <div ref={ref} className="relative pl-10">
           <div className="absolute top-0 left-[13px] h-full w-px bg-glass-border" />
           <motion.div

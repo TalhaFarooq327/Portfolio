@@ -161,7 +161,7 @@
 @utility glass {
   background: var(--glass);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(10px);
 }
 
 @utility text-gradient {

@@ -1,26 +1,37 @@
 import { useEffect, useRef } from "react";
 
-/** Particle field + grid background + ambient orbs + hardware-accelerated cursor light. */
+/** Particle field + grid background + ambient orbs + GPU-friendly cursor light. */
 export function Atmosphere() {
   const canvasRef = useRef(null);
   const cursorRef = useRef(null);
 
   useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    if (reduced || !finePointer) return;
+
     let mouseX = -1000;
     let mouseY = -1000;
     let currentX = -1000;
     let currentY = -1000;
-    let frameId;
-
-    const handleMouseMove = (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    };
+    let frameId = null;
 
     const updatePosition = () => {
-      // High-performance lerp for instant responsive tracking without lag
-      currentX += (mouseX - currentX) * 0.4;
-      currentY += (mouseY - currentY) * 0.4;
+      const dx = mouseX - currentX;
+      const dy = mouseY - currentY;
+
+      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) {
+        currentX = mouseX;
+        currentY = mouseY;
+        if (cursorRef.current) {
+          cursorRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+        }
+        frameId = null;
+        return;
+      }
+
+      currentX += dx * 0.35;
+      currentY += dy * 0.35;
 
       if (cursorRef.current) {
         cursorRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
@@ -28,12 +39,22 @@ export function Atmosphere() {
       frameId = requestAnimationFrame(updatePosition);
     };
 
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    updatePosition();
+    const handleMouseMove = (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (currentX === -1000) {
+        currentX = mouseX;
+        currentY = mouseY;
+      }
+      if (frameId === null) {
+        frameId = requestAnimationFrame(updatePosition);
+      }
+    };
 
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
-      cancelAnimationFrame(frameId);
+      if (frameId !== null) cancelAnimationFrame(frameId);
     };
   }, []);
 
@@ -43,13 +64,23 @@ export function Atmosphere() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let frame = 0;
+    let frame = null;
     let width = 0;
     let height = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let isDark = document.documentElement.classList.contains("dark");
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let particles = [];
+
+    const themeObserver = new MutationObserver(() => {
+      isDark = document.documentElement.classList.contains("dark");
+      if (reduced) drawFrame();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
 
     const resize = () => {
       width = canvas.clientWidth;
@@ -57,20 +88,20 @@ export function Atmosphere() {
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(90, Math.round((width * height) / 20000));
+      const count = Math.min(42, Math.round((width * height) / 36000));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        r: Math.random() * 1.5 + 0.3,
-        a: Math.random() * 0.45 + 0.1,
+        vx: (Math.random() - 0.5) * 0.38,
+        vy: (Math.random() - 0.5) * 0.38,
+        r: Math.random() * 1.4 + 0.4,
+        a: Math.random() * 0.4 + 0.12,
       }));
+      if (reduced) drawFrame();
     };
 
-    const draw = () => {
+    const drawFrame = () => {
       ctx.clearRect(0, 0, width, height);
-      const isDark = document.documentElement.classList.contains("dark");
       for (const p of particles) {
         if (!reduced) {
           p.x += p.vx;
@@ -85,15 +116,37 @@ export function Atmosphere() {
         ctx.fillStyle = isDark ? `rgba(180, 200, 255, ${p.a})` : `rgba(99, 102, 241, ${p.a * 0.6})`;
         ctx.fill();
       }
-      frame = requestAnimationFrame(draw);
+    };
+
+    const tick = () => {
+      drawFrame();
+      frame = requestAnimationFrame(tick);
+    };
+
+    const handleVisibility = () => {
+      if (reduced) return;
+      if (document.hidden && frame !== null) {
+        cancelAnimationFrame(frame);
+        frame = null;
+      } else if (!document.hidden && frame === null) {
+        frame = requestAnimationFrame(tick);
+      }
     };
 
     resize();
-    draw();
+    if (reduced) {
+      drawFrame();
+    } else if (!document.hidden) {
+      frame = requestAnimationFrame(tick);
+    }
+
     window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", handleVisibility);
     return () => {
-      cancelAnimationFrame(frame);
+      if (frame !== null) cancelAnimationFrame(frame);
+      themeObserver.disconnect();
       window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, []);
 
@@ -105,16 +158,33 @@ export function Atmosphere() {
       {/* Background Grid Pattern */}
       <div className="absolute inset-0 grid-lines opacity-100" />
 
-      {/* Upper Left Ambient Gradient Orb */}
-      <div className="absolute -top-36 -left-36 h-[40rem] w-[40rem] rounded-full opacity-40 blur-[130px] bg-gradient-to-br from-blue-600/40 via-purple-600/35 to-transparent dark:from-blue-600/50 dark:via-purple-600/40" />
+      {/* Upper Left Ambient Gradient Orb (pure radial-gradient, no expensive CSS blur) */}
+      <div
+        className="absolute -top-44 -left-44 h-[46rem] w-[46rem] rounded-full opacity-55 dark:opacity-70"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(59, 130, 246, 0.28) 0%, rgba(168, 85, 247, 0.16) 38%, transparent 70%)",
+        }}
+      />
 
       {/* Bottom Right Ambient Gradient Orb */}
-      <div className="absolute -bottom-36 -right-36 h-[40rem] w-[40rem] rounded-full opacity-35 blur-[140px] bg-gradient-to-tl from-purple-600/40 via-indigo-600/30 to-transparent dark:from-purple-600/45 dark:via-blue-600/35" />
+      <div
+        className="absolute -bottom-44 -right-44 h-[46rem] w-[46rem] rounded-full opacity-50 dark:opacity-65"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(168, 85, 247, 0.26) 0%, rgba(99, 102, 241, 0.14) 38%, transparent 70%)",
+        }}
+      />
 
-      {/* Hardware-Accelerated Instant Cursor Light Glow */}
+      {/* Hardware-Accelerated Cursor Light (radial-gradient, no live blur pass) */}
       <div
         ref={cursorRef}
-        className="pointer-events-none fixed top-0 left-0 h-[24rem] w-[24rem] rounded-full opacity-35 dark:opacity-45 blur-[80px] bg-gradient-to-r from-blue-500/40 via-indigo-500/35 to-purple-500/40 will-change-transform"
+        className="pointer-events-none fixed top-0 left-0 h-[28rem] w-[28rem] rounded-full opacity-70 dark:opacity-80 will-change-transform"
+        style={{
+          transform: "translate3d(-1000px, -1000px, 0)",
+          background:
+            "radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, rgba(168, 85, 247, 0.1) 36%, transparent 68%)",
+        }}
       />
 
       {/* Particle Canvas */}

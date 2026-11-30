@@ -3,8 +3,8 @@ import { Reveal, SectionHeading } from "../components/Section";
 
 const STATS = [
   { value: "5+", label: "Shipped Projects" },
-  { value: "AI", label: "Enthusiast" },
-  { value: "React", label: "Developer" },
+  { value: "2", label: "Live Client Websites" },
+  { value: "B.S. SE", label: "UMT Lahore '26" },
 ];
 
 export function About() {
@@ -21,6 +21,7 @@ export function About() {
                   src={profile}
                   alt="Portrait of Talha Farooq"
                   loading="lazy"
+                  decoding="async"
                   width={400}
                   height={400}
                   className="h-full w-full rounded-full object-cover object-[50%_20%] scale-125 transition-transform duration-500 group-hover:scale-105"
@@ -43,13 +44,12 @@ export function About() {
           <div>
             <Reveal delay={0.1}>
               <p className="text-lg leading-relaxed text-muted-foreground">
-                I'm a Software Engineer graduated from{" "}
+                I'm a Software Engineering graduate from the{" "}
                 <span className="text-foreground">
                   University of Management and Technology, Lahore
                 </span>
-                . I'm passionate about frontend development, React.js, and AI-powered applications,
-                with a strong focus on building fast, intuitive, and user-centric digital
-                experiences that solve real-world problems.
+                . I specialize in React.js, full-stack web engineering, and AI-powered applications,
+                focusing on fast, accessible digital products built for real users and clients.
               </p>
             </Reveal>
 

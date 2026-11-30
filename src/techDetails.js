@@ -26,7 +26,7 @@ import {
   SiKeras,
   SiThemoviedatabase,
 } from "react-icons/si";
-import { FaJava, FaCss3Alt, FaPlayCircle } from "react-icons/fa";
+import { FaJava, FaCss3Alt, FaPlayCircle, FaCalendarCheck } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 
 // Map technology names to their corresponding icons and brand colors
@@ -67,4 +67,5 @@ export const TECH_DETAILS = {
   "Vanilla CSS": { icon: FaCss3Alt, color: "#1572B6" },
   "Vanilla JS": { icon: SiJavascript, color: "#F7DF1E" },
   Vanilla: { icon: FaCss3Alt, color: "#1572B6" },
+  "Booksy Integration": { icon: FaCalendarCheck, color: "#00A3AD" },
 };

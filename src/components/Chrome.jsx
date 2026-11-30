@@ -14,32 +14,47 @@ export function ScrollProgress() {
   );
 }
 
-/** Full-screen intro veil shown once per page load. */
+/** Brief intro veil shown once per browser session without blocking reloads. */
 export function LoadingScreen() {
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(() => {
+    try {
+      return sessionStorage.getItem("tf_intro_seen") === "1";
+    } catch {
+      return false;
+    }
+  });
+
   useEffect(() => {
-    const t = setTimeout(() => setDone(true), 1400);
+    if (done) return;
+    const t = setTimeout(() => {
+      setDone(true);
+      try {
+        sessionStorage.setItem("tf_intro_seen", "1");
+      } catch {
+        // Ignore storage errors in private browsing
+      }
+    }, 450);
     return () => clearTimeout(t);
-  }, []);
+  }, [done]);
 
   return (
     <AnimatePresence>
       {!done && (
         <motion.div
           className="fixed inset-0 z-[90] flex items-center justify-center bg-background"
-          exit={{ opacity: 0, filter: "blur(12px)" }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="flex flex-col items-center gap-6">
+          <div className="flex flex-col items-center gap-5">
             <motion.span
               className="font-display text-2xl tracking-[0.4em] text-gradient"
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.25 }}
             >
               TF
             </motion.span>
-            <div className="h-px w-40 overflow-hidden bg-glass-border">
+            <div className="h-px w-36 overflow-hidden bg-glass-border">
               <motion.div
                 className="h-full"
                 style={{
@@ -47,7 +62,7 @@ export function LoadingScreen() {
                 }}
                 initial={{ width: "0%" }}
                 animate={{ width: "100%" }}
-                transition={{ duration: 1.2, ease: "easeInOut" }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
               />
             </div>
           </div>

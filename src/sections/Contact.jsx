@@ -1,5 +1,6 @@
 import { SiGmail, SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
+import { Copy, Check } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -44,6 +45,20 @@ export function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    try {
+      await navigator.clipboard.writeText(CONTACTS.email);
+      setCopied(true);
+      toast.success("Email copied to clipboard");
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error("Could not copy email");
+    }
+  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -102,12 +117,27 @@ export function Contact() {
                   >
                     <c.icon size={19} />
                   </span>
-                  <span className="min-w-0">
+                  <span className="min-w-0 flex-1">
                     <span className="block text-xs tracking-widest text-muted-foreground uppercase">
                       {c.label}
                     </span>
                     <span className="block truncate text-sm">{c.value}</span>
                   </span>
+                  {c.label === "Email" && (
+                    <button
+                      type="button"
+                      onClick={copyEmail}
+                      aria-label="Copy email address"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-glass-border bg-secondary/50 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground cursor-pointer"
+                    >
+                      {copied ? (
+                        <Check size={13} className="text-emerald-500" />
+                      ) : (
+                        <Copy size={13} />
+                      )}
+                      {copied ? "Copied" : "Copy"}
+                    </button>
+                  )}
                 </a>
               </Reveal>
             ))}
