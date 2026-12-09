@@ -56,7 +56,7 @@ export function Hero() {
           transition={{ delay: 0.25, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="mt-1 text-4xl sm:text-6xl md:text-7xl lg:text-[4.25rem] font-bold tracking-tight text-gradient leading-[1.08]"
         >
-          Full-Stack & AI Engineer
+          Software Engineer
         </motion.h2>
 
         {/* Subtitle / Paragraph */}
